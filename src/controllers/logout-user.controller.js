@@ -8,17 +8,7 @@
 
 const logoutUserService = require('../services/logout-user.service');
 
-async function logoutUserController(req, res, next) {
-  try {
-    // 1. Call service (no-op for stateless JWT, kept for architectural consistency)
-    await logoutUserService();
 
-    // 2. Clear the auth cookie — this is the actual logout mechanism
-    res.clearCookie('auth_token', {
-      httpOnly: true,
-      sameSite: 'strict',
-      secure: process.env.NODE_ENV === 'production',
-    });
 
     return res.status(200).json({
       status: 'success',
